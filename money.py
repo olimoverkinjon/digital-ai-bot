@@ -1,12 +1,22 @@
 import asyncio
+import os
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import Command
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 
 # === Sozlamalar ===
-BOT_TOKEN = "8329024388:AAEBMkfUaNpCc8elRPfQBdtS6dbGKFgMJYk"  # Bot token
-ADMIN_ID = 6653845419  # Admin ID
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")  # Bot token (.env dan)
+ADMIN_ID = int(os.getenv("ADMIN_ID", "6653845419"))  # Admin ID
 PRIVATE_GROUP_LINK = "https://t.me/+ErysY1ZhrZU3MmNi"  # Yopiq guruh linki
+
+if not BOT_TOKEN:
+    raise SystemExit("BOT_TOKEN topilmadi: .env faylga bot tokenini yozing (.env.example'ga qarang)")
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
